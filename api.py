@@ -202,6 +202,8 @@ def index_with_http_errors() -> None:
             status_code=503,
             detail=f"Could not connect to Ollama at {agent.OLLAMA_HOST}: {error}",
         ) from error
+    except (ConnectionError, TimeoutError) as error:
+        raise HTTPException(status_code=503, detail="Ollama is unavailable; start the local service and retry.") from error
     except (OSError, UnicodeError, PdfReadError, RuntimeError) as error:
         raise HTTPException(
             status_code=422,
@@ -520,6 +522,8 @@ def send_message(chat_id: str, request: ChatTurnRequest) -> ChatTurnResponse:
             status_code=503,
             detail=f"Could not connect to Ollama at {agent.OLLAMA_HOST}: {error}",
         ) from error
+    except (ConnectionError, TimeoutError) as error:
+        raise HTTPException(status_code=503, detail="Ollama is unavailable; start the local service and retry.") from error
     except (OSError, UnicodeError, PdfReadError, RuntimeError) as error:
         raise HTTPException(
             status_code=422,
@@ -599,6 +603,8 @@ def stream_message(chat_id: str, request: ChatTurnRequest) -> StreamingResponse:
             status_code=503,
             detail=f"Could not connect to Ollama at {agent.OLLAMA_HOST}: {error}",
         ) from error
+    except (ConnectionError, TimeoutError) as error:
+        raise HTTPException(status_code=503, detail="Ollama is unavailable; start the local service and retry.") from error
     except (OSError, UnicodeError, PdfReadError, RuntimeError) as error:
         raise HTTPException(
             status_code=422,
@@ -666,7 +672,9 @@ def upload_documents(files: list[UploadFile] = File(...)) -> LibraryStatus:
             status_code=415,
             detail=f"Unsupported document type: {unsupported[0]}",
         )
+    pending: list[tuple[Path, bytes]] = []
     try:
+        # Validate the entire batch before writing any file.
         for uploaded_file, filename in normalized_files:
             content = uploaded_file.file.read(MAX_UPLOAD_SIZE + 1)
             if len(content) > MAX_UPLOAD_SIZE:
@@ -680,12 +688,34 @@ def upload_documents(files: list[UploadFile] = File(...)) -> LibraryStatus:
                 destination = destination.with_name(
                     f"{destination.stem}-{digest[:8]}{destination.suffix}"
                 )
-            if not destination.exists():
-                destination.write_bytes(content)
+            pending.append((destination, content))
     finally:
         for uploaded_file in files:
             uploaded_file.file.close()
-    index_with_http_errors()
+
+    created: list[Path] = []
+    try:
+        for destination, content in pending:
+            try:
+                with destination.open("xb") as output:
+                    created.append(destination)
+                    output.write(content)
+            except FileExistsError:
+                if destination.read_bytes() != content:
+                    raise HTTPException(status_code=409, detail="A different document already uses this filename.")
+        index_with_http_errors()
+    except Exception:
+        # Remove only files created by this request; never overwrite pre-existing files.
+        for path in created:
+            path.unlink(missing_ok=True)
+        # Indexing can fail after adding some chunks. Remove chunks for these new files.
+        for path in created:
+            records = agent.collection.get(where={"source": path.name}, include=[])
+            if records["ids"]:
+                agent.collection.delete(ids=records["ids"])
+        if created:
+            agent.rebuild_bm25()
+        raise
     return list_documents()
 
 

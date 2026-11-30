@@ -97,3 +97,27 @@ Inspect [control answers](reports/lectures-original-query.json) and
 pages, references and complete generated responses. The runner recomputes
 page hits and timing automatically. Review new answers separately because
 model wording and run times vary.
+
+
+## Current holdout rerun
+
+The [saved six-case run](reports/holdout-current.json) used local qwen2.5:3b
+and bge-m3, with bilingual query handling enabled and no cross-encoder.
+A labeled page appeared in the retrieved results for 3 of 4 answerable
+questions. Median endpoint time was 2.23 seconds across all six cases.
+Manual inspection found two clear correct answers, one incomplete answer
+that omitted the requested right-hand side, and one incorrect answer.
+Of two unanswerable cases, one explicitly abstained and one returned the
+generic generation fallback. The sample is too small to establish a general
+improvement. Keep these six cases separate from development tuning.
+
+### Answer completeness experiment
+
+Two local runs of the same 15 development questions with qwen2.5:3b and
+bge-m3 compared the current prompt to extra instructions covering each
+requested part. Both returned a labeled page for 10 of 12 answerable cases.
+The variant identified the augmented matrix, but the earlier run correctly
+identified Gauss-Jordan and the inverse row operation, where the variant
+returned a fallback or added an incorrect instruction. The variant was
+discarded. No new held-out score is reported.
+[Control](reports/dev-before-completeness.json) · [Variant](reports/dev-after-completeness.json)

@@ -1,0 +1,274 @@
+{
+  "model": "qwen2.5:3b",
+  "embeddings": "bge-m3",
+  "split": "dev",
+  "page_hits": 10,
+  "answerable": 12,
+  "median_seconds": 1.67,
+  "cases": [
+    {
+      "split": "dev",
+      "source": "MIT18_06S10_L01.pdf",
+      "question": "مين المدرس اللي عرّف نفسه في بداية المحاضرة؟",
+      "expected": "Gilbert Strang / جيلبرت سترانج",
+      "pages": [
+        1
+      ],
+      "retrieved": [
+        1,
+        8,
+        6,
+        8
+      ],
+      "answer": "المدرس الذي عرف نفسه في بداية المحاضرة هو جايمار ستانج [1].",
+      "seconds": 3.32,
+      "page_hit": true
+    },
+    {
+      "split": "dev",
+      "source": "MIT18_06S10_L01.pdf",
+      "question": "What's the title of the textbook named in the opening?",
+      "expected": "Introduction to Linear Algebra",
+      "pages": [
+        1
+      ],
+      "retrieved": [
+        1
+      ],
+      "answer": "The title of the textbook named in the opening is \"Introduction to Linear Algebra.\" [1]",
+      "seconds": 0.64,
+      "page_hit": true
+    },
+    {
+      "split": "dev",
+      "source": "MIT18_06S10_L01.pdf",
+      "question": "تمثيل الصفوف في بعدين بيرسم خطوط ولا كرات؟",
+      "expected": "lines / خطوط",
+      "pages": [
+        1,
+        2,
+        3
+      ],
+      "retrieved": [
+        4,
+        2,
+        2,
+        7
+      ],
+      "answer": "لا، من خلال الصفوف في بعدين لا يتم تشكيل كرات أو خطوط. من خلال الصفوف في بعدين يتم تشكيل خطوط. وفقًا للمقطع [3].",
+      "seconds": 4.58,
+      "page_hit": true
+    },
+    {
+      "split": "dev",
+      "source": "MIT18_06S10_L01.pdf",
+      "question": "ما اسم العملية التي تجمع مضاعفات أعمدة المصفوفة؟",
+      "expected": "linear combination / تركيب خطي",
+      "pages": [
+        4,
+        5,
+        11
+      ],
+      "retrieved": [
+        3,
+        7,
+        11,
+        7
+      ],
+      "answer": "العملية التي تجمع مضاعفات أعمدة المصفوفة هي عملية الجمع (أو المCombination) الخطي. [1]",
+      "seconds": 1.49,
+      "page_hit": true
+    },
+    {
+      "split": "dev",
+      "source": "MIT18_06S10_L01.pdf",
+      "question": "What color jacket did the lecturer wear?",
+      "expected": "ABSTAIN",
+      "pages": [],
+      "retrieved": [
+        1,
+        8
+      ],
+      "answer": "There is no information provided about the color of the lecturer's jacket. The excerpt does not mention any clothing details. [2]",
+      "seconds": 0.75,
+      "page_hit": null
+    },
+    {
+      "split": "dev",
+      "source": "MIT18_06S10_L02.pdf",
+      "question": "What kind of matrix exchanges two rows?",
+      "expected": "permutation matrix / مصفوفة تبديل",
+      "pages": [
+        10
+      ],
+      "retrieved": [
+        10,
+        10,
+        10,
+        10
+      ],
+      "answer": "A permutation matrix exchanges two rows. [1]",
+      "seconds": 0.64,
+      "page_hit": true
+    },
+    {
+      "split": "dev",
+      "source": "MIT18_06S10_L02.pdf",
+      "question": "لما بنلحق الطرف الأيمن بالمصفوفة، اسمها إيه؟",
+      "expected": "augmented matrix / مصفوفة موسعة",
+      "pages": [
+        4,
+        5
+      ],
+      "retrieved": [
+        5,
+        5,
+        4,
+        6
+      ],
+      "answer": "للحصول على الطرف الأيمن بعد العمليات على المصفوفة، اسمها الطرف الأيمن. وفقًا للمقطع [4] من الوصف.",
+      "seconds": 2.71,
+      "page_hit": true
+    },
+    {
+      "split": "dev",
+      "source": "MIT18_06S10_L02.pdf",
+      "question": "ما الخطوة التي تبدأ الحل بعد الوصول إلى مصفوفة مثلثية؟",
+      "expected": "back substitution / التعويض العكسي",
+      "pages": [
+        5,
+        6
+      ],
+      "retrieved": [
+        3,
+        1,
+        2,
+        3
+      ],
+      "answer": "بعد الوصول إلى مصفوفة مثلثية (U)، الخطوة التالية في عملية حل المسائل هي استخدام هذه المصفوفة مثلثية لحل النظام من الأسفل عكس الاتجاه (بمعنى أنك تبدأ من الأعمق في التسلسل الأسي للأوزان). يتم تطبيق هذه الخطوة باستخدام طريقة ال back substitution. [4]",
+      "seconds": 2.5,
+      "page_hit": false
+    },
+    {
+      "split": "dev",
+      "source": "MIT18_06S10_L02.pdf",
+      "question": "What room number is the final exam in?",
+      "expected": "ABSTAIN",
+      "pages": [],
+      "retrieved": [
+        10,
+        2,
+        5,
+        2
+      ],
+      "answer": "There is no information provided about a room number for a final exam. The given excerpts are about matrix operations and solving systems of equations, not about exam rooms. Therefore, the answer to \"What room number is the final exam in?\" cannot be determined from the provided excerpts. [1]",
+      "seconds": 1.67,
+      "page_hit": null
+    },
+    {
+      "split": "dev",
+      "source": "MIT18_06S10_L02.pdf",
+      "question": "عكس عملية طرح تلات أضعاف الصف الأول من التاني بنعمله إزاي؟",
+      "expected": "add three times row one to row two",
+      "pages": [
+        12
+      ],
+      "retrieved": [
+        11,
+        12,
+        6,
+        5
+      ],
+      "answer": "إذا طرحنا تلات أضعاف الصف الأول من الصف الثاني، نعمل العكس بنضيف تلات أضعاف الصف الأول إلى الصف الثاني. [1]",
+      "seconds": 1.76,
+      "page_hit": true
+    },
+    {
+      "split": "dev",
+      "source": "MIT18_06S10_L03.pdf",
+      "question": "What is the main operation introduced at the opening?",
+      "expected": "matrix multiplication",
+      "pages": [
+        1
+      ],
+      "retrieved": [],
+      "answer": "I couldn't find enough evidence in the documents to answer that.",
+      "seconds": 0.06,
+      "page_hit": false
+    },
+    {
+      "split": "dev",
+      "source": "MIT18_06S10_L03.pdf",
+      "question": "حاصل ضرب عمود في صف بيطلع مصفوفة ولا رقم واحد؟",
+      "expected": "matrix / مصفوفة",
+      "pages": [
+        4,
+        5
+      ],
+      "retrieved": [
+        2,
+        8,
+        4,
+        10
+      ],
+      "answer": "الحاصل ضرب عمود في صف بيطلع رقم واحد. هذا هو المبدأ الأساسي لضرب المصفوفات. [1]",
+      "seconds": 1.6,
+      "page_hit": true
+    },
+    {
+      "split": "dev",
+      "source": "MIT18_06S10_L03.pdf",
+      "question": "What matrix do you get by multiplying a square invertible matrix by its inverse?",
+      "expected": "identity",
+      "pages": [
+        6,
+        8,
+        9,
+        11
+      ],
+      "retrieved": [
+        7,
+        6,
+        6,
+        6
+      ],
+      "answer": "A matrix do you get by multiplying a square invertible matrix by its inverse is the identity matrix. [1]",
+      "seconds": 0.97,
+      "page_hit": true
+    },
+    {
+      "split": "dev",
+      "source": "MIT18_06S10_L03.pdf",
+      "question": "المحاضر كان معاه كام جنيه في محفظته؟",
+      "expected": "ABSTAIN",
+      "pages": [],
+      "retrieved": [
+        9,
+        9
+      ],
+      "answer": "لا، المحاضر لم يذكر كم جنيه كان في محفظته. استناداً إلى [1]، كان الحديث عن معادلات وحلها باستخدام طرق جاوس وجوسون.",
+      "seconds": 2.25,
+      "page_hit": null
+    },
+    {
+      "split": "dev",
+      "source": "MIT18_06S10_L03.pdf",
+      "question": "ما اسم طريقة الحذف المستخدمة لإيجاد المعكوس بالمصفوفة الموسعة؟",
+      "expected": "Gauss-Jordan",
+      "pages": [
+        9,
+        10,
+        11
+      ],
+      "retrieved": [
+        8,
+        10,
+        9,
+        9
+      ],
+      "answer": "طريقة الحذف المستخدمة لإيجاد المعكوس بالمصفوفة الموسعة هي طريقة جاوس جوردان. وفقًا للمقاطع المقدمة، يمكن العثور على هذا في المقطع [2].",
+      "seconds": 2.85,
+      "page_hit": true
+    }
+  ]
+}

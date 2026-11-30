@@ -2,6 +2,16 @@
 
 A local assistant for asking questions about your documents in Arabic or English. Upload a file, choose what to search, and open the cited PDF page to check the answer. Your documents, chat history, and model inference stay on your machine with the default local setup.
 
+The API has no user authentication: keep it bound to localhost and avoid exposing it to untrusted users. A configured remote Ollama host changes the default local-inference privacy assumption. Retrieved citations are navigation aids, not proof that the answer is supported; check the source.
+
+## Reviewer walkthrough
+
+1. Start the API and frontend using the commands below.
+2. Import the [Atlas sample](examples/atlas.md), select it, and ask “Which room is the Atlas workshop in?” Check that the excerpt actually names the room. Try the same question in Arabic.
+3. For PDF page links, use one of the lecture PDFs described in the [evaluation notes](evaluation/RESULTS.md).
+
+**Engineering decision.** The selected document limits retrieval and conversation context. This prevents answers from silently borrowing evidence from a different file. The evaluation notes distinguish page retrieval from answer correctness.
+
 ## What it does
 
 - Reads PDF, DOCX, CSV, text, Markdown, and supported source files.
@@ -56,3 +66,9 @@ can be slower.
 Run `python -m unittest discover -s tests` from the project folder with the
 virtual environment active. From `frontend`, run `npm run lint` and
 `npm run build`.
+
+In the audit environment, 47 backend tests ran successfully with two live-Ollama tests skipped; tests used separate temporary storage and mocked model calls. Frontend lint and production build passed. See the evaluation notes for measured answer-quality limitations rather than interpreting test success as evidence of answer accuracy.
+
+A separate opt-in local test ran an Arabic question against two isolated sample documents with the installed bge-m3 and qwen2.5:3b models. Both synchronous and streaming source selection checks passed; one initial model call returned HTTP 500 before the test completed. This smoke test does not establish general answer accuracy. Upload batches are validated before files are written; files created by a failed indexing request are removed.
+
+An additional isolated HTTP journey uploaded a bundled English MIT PDF and a small synthetic Arabic text file; source selection and the PDF page metadata passed with mocked embeddings and generation. The separate live test uses sample text documents and Arabic questions, not PDF upload.

@@ -1,0 +1,113 @@
+{
+  "model": "qwen2.5:3b",
+  "embeddings": "bge-m3",
+  "split": "holdout",
+  "page_hits": 3,
+  "answerable": 4,
+  "median_seconds": 2.235,
+  "cases": [
+    {
+      "split": "holdout",
+      "source": "MIT18_06S10_L01.pdf",
+      "question": "في مثال تسع معادلات وتسعة مجاهيل، كام عمود في المصفوفة؟",
+      "expected": "9",
+      "pages": [
+        10
+      ],
+      "retrieved": [
+        10,
+        2,
+        1,
+        9
+      ],
+      "answer": "في مثال تسع معادلات وتسعة مجاهيل، ستكون هناك تسعة أعمدة في المصفوفة. [1]",
+      "seconds": 7.53,
+      "page_hit": true
+    },
+    {
+      "split": "holdout",
+      "source": "MIT18_06S10_L01.pdf",
+      "question": "What's the textbook title he uses?",
+      "expected": "Introduction to Linear Algebra",
+      "pages": [
+        1
+      ],
+      "retrieved": [
+        1,
+        2,
+        12,
+        8
+      ],
+      "answer": "The textbook title he uses is \"Introduction to Linear Algebra.\" [1]",
+      "seconds": 1.0,
+      "page_hit": true
+    },
+    {
+      "split": "holdout",
+      "source": "MIT18_06S10_L02.pdf",
+      "question": "What does augmenting the matrix append to it?",
+      "expected": "right hand side / extra column b",
+      "pages": [
+        4,
+        5
+      ],
+      "retrieved": [
+        5,
+        9,
+        11,
+        8
+      ],
+      "answer": "Augmenting the matrix appends an extra column to it. [1]",
+      "seconds": 1.9,
+      "page_hit": true
+    },
+    {
+      "split": "holdout",
+      "source": "MIT18_06S10_L02.pdf",
+      "question": "هو قال سعر تذكرة حضور المحاضرة كام؟",
+      "expected": "ABSTAIN",
+      "pages": [],
+      "retrieved": [
+        10,
+        8,
+        5,
+        9
+      ],
+      "answer": "الموديل مقدرش يصيغ رد واضح على السؤال ده. جرّب تحدد الجزء اللي عايز توضيحه.",
+      "seconds": 4.98,
+      "page_hit": null
+    },
+    {
+      "split": "holdout",
+      "source": "MIT18_06S10_L03.pdf",
+      "question": "In the outer product example, do the columns point in the same direction?",
+      "expected": "yes / same direction",
+      "pages": [
+        4,
+        5
+      ],
+      "retrieved": [
+        8,
+        2,
+        9,
+        9
+      ],
+      "answer": "No, the columns do not point in the same direction. The excerpt states, \"Those who like columns, and probably that -- that department is not totally popular yet -- but those who like columns will look at those two columns and say, hey, they point in different directions.\" [1]",
+      "seconds": 2.57,
+      "page_hit": false
+    },
+    {
+      "split": "holdout",
+      "source": "MIT18_06S10_L03.pdf",
+      "question": "What is the instructor's home street address?",
+      "expected": "ABSTAIN",
+      "pages": [],
+      "retrieved": [
+        9
+      ],
+      "answer": "The instructor's home street address cannot be determined from the provided excerpts. The excerpts are related to matrix operations and do not contain any information about the instructor's home address. [1]",
+      "seconds": 0.93,
+      "page_hit": null
+    }
+  ]
+}

@@ -146,6 +146,36 @@ class ApiTests(unittest.TestCase):
         self.assertEqual((self.docs_dir / "notes.txt").read_bytes(), b"document text")
         index_documents.assert_called_once_with()
 
+    def test_ollama_connection_failure_reports_service_unavailable(self) -> None:
+        with patch.object(api.agent, "index_docs", side_effect=ConnectionError("offline")):
+            with self.assertRaises(HTTPException) as raised:
+                api.index_with_http_errors()
+        self.assertEqual(raised.exception.status_code, 503)
+        self.assertIn("Ollama is unavailable", raised.exception.detail)
+
+    def test_oversized_batch_does_not_leave_earlier_upload(self) -> None:
+        with patch.object(api, "MAX_UPLOAD_SIZE", 8), patch("api.index_with_http_errors") as index:
+            response = self.client.post("/api/documents/upload", files=[
+                ("files", ("first.txt", b"valid", "text/plain")),
+                ("files", ("large.txt", b"too large", "text/plain")),
+            ])
+        self.assertEqual(response.status_code, 413)
+        self.assertEqual(list(self.docs_dir.iterdir()), [])
+        index.assert_not_called()
+
+    def test_failed_index_removes_only_new_upload(self) -> None:
+        existing = self.docs_dir / "existing.txt"
+        existing.write_text("keep", encoding="utf-8")
+        with patch("api.index_with_http_errors", side_effect=HTTPException(503, "Ollama unavailable")), \
+             patch.object(api.agent.collection, "get", return_value={"ids": []}), \
+             patch.object(api.agent, "rebuild_bm25"):
+            response = self.client.post("/api/documents/upload", files=[
+                ("files", ("new.txt", b"new", "text/plain"))
+            ])
+        self.assertEqual(response.status_code, 503)
+        self.assertEqual(existing.read_text(encoding="utf-8"), "keep")
+        self.assertFalse((self.docs_dir / "new.txt").exists())
+
     def test_upload_rejects_unsupported_document_type(self) -> None:
         with patch("api.index_with_http_errors") as index_documents:
             response = self.client.post(
