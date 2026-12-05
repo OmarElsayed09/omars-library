@@ -12,6 +12,22 @@ The API has no user authentication: keep it bound to localhost and avoid exposin
 
 **Engineering decision.** The selected document limits retrieval and conversation context. This prevents answers from silently borrowing evidence from a different file. The evaluation notes distinguish page retrieval from answer correctness.
 
+### Reproduce the bilingual upload walkthrough
+
+The isolated test uploads an English PDF and Arabic Markdown, asks about each document, checks the expected room code, and verifies that the PDF citation points to page 2 and that the preview serves the original bytes. It also checks that the app reports insufficient evidence for an organizer phone number absent from the PDF.
+
+With pytest and PyMuPDF installed in the project environment and Ollama serving `bge-m3` and `qwen2.5:3b`, run:
+
+```powershell
+$env:LIVE_SCOPE_DEMO='1'
+$env:OLLAMA_MODEL='qwen2.5:3b'
+$env:OLLAMA_CPU_ONLY='1'
+$env:OLLAMA_NUM_CTX='2048'
+python -m pytest -q tests/test_document_scope.py
+```
+
+The run passed three checks, two using live Ollama and one using a test double. This uses small synthetic fixtures through the API; it does not measure general answer quality or exercise browser controls.
+
 ## What it does
 
 - Reads PDF, DOCX, CSV, text, Markdown, and supported source files.

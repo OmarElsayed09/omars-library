@@ -72,3 +72,55 @@ class DocumentScopeTests(unittest.TestCase):
     @unittest.skipUnless(os.getenv("LIVE_SCOPE_DEMO") == "1", "requires local Ollama models")
     def test_live_arabic_question_on_two_english_sources(self):
         self.exercise_scope(live=True)
+
+    @unittest.skipUnless(os.getenv("LIVE_SCOPE_DEMO") == "1", "requires local Ollama models")
+    def test_live_bilingual_upload_and_pdf_page(self):
+        import uuid
+        import pymupdf
+
+        with pymupdf.open() as pdf:
+            pdf.new_page().insert_text((72, 72), "This page is the workshop cover sheet.")
+            pdf.new_page().insert_text((72, 72), "The workshop room code is A-204.")
+            english = pdf.tobytes()
+        arabic = "الورشة هتتعمل في القاعة C-318. ده كود قاعة الورشة.".encode()
+        collection = chromadb.EphemeralClient().create_collection("upload-" + uuid.uuid4().hex)
+        index = BM25Index()
+
+        with tempfile.TemporaryDirectory() as temp, (
+            patch.object(api, "CHAT_DB_PATH", Path(temp) / "chat.sqlite3")
+        ), patch.object(api.agent, "DOCS_DIR", Path(temp) / "documents"), patch.object(
+            api.agent, "collection", collection
+        ), patch.object(api.agent, "bm25_index", index), patch.object(
+            api.agent, "hybrid_retriever", HybridRetriever(index)
+        ), TestClient(api.app) as client:
+            upload = client.post("/api/documents/upload", files=[
+                ("files", ("workshop.pdf", english, "application/pdf")),
+                ("files", ("workshop-ar.md", arabic, "text/markdown")),
+            ])
+            self.assertEqual(upload.status_code, 200, upload.text)
+            for source, question, expected in [
+                ("workshop.pdf", "What is the workshop room code?", "A-204"),
+                ("workshop-ar.md", "إيه كود قاعة الورشة؟", "C-318"),
+            ]:
+                chat_id = client.post("/api/chats").json()["id"]
+                response = client.post(f"/api/chats/{chat_id}/messages", json={
+                    "message": question, "source": source,
+                })
+                self.assertEqual(response.status_code, 200, response.text)
+                result = response.json()
+                self.assertIn(expected, result["answer"])
+                self.assertEqual({item["source"] for item in result["sources"]}, {source})
+                if source.endswith(".pdf"):
+                    self.assertTrue(any(item.get("page") == 2 and expected in item["content"]
+                                        for item in result["sources"]), result["sources"])
+            preview = client.get("/api/documents/pdf", params={"source": "workshop.pdf"})
+            self.assertEqual(preview.status_code, 200)
+            self.assertEqual(preview.content, english)
+            chat_id = client.post("/api/chats").json()["id"]
+            unsupported = client.post(f"/api/chats/{chat_id}/messages", json={
+                "message": "What is the workshop organizer's phone number?",
+                "source": "workshop.pdf",
+            })
+            self.assertEqual(unsupported.status_code, 200, unsupported.text)
+            self.assertRegex(unsupported.json()["answer"].lower(),
+                             r"not (?:provided|mentioned|specified|available|stated)|not (?:include|contain)|(?:not|n't) find|insufficient")
