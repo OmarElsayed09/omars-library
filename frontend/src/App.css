@@ -1382,6 +1382,8 @@
 .app-shell > .app-header .header-new-chat { color: #30221c; }
 .app-header .header-controls > button, .app-header .history-item { background: var(--surface); border-color: var(--line); }
 .app-header .header-controls > button:hover, .app-header .history-item:hover { background: var(--accent-soft); }
+.app-header .sidebar-history .history-item:has([aria-current=true]) { background: var(--accent-soft); }
+.app-header .history-item > button:first-child { color: var(--ink); background: transparent; }
 .app-header .brand-symbol { color: #fff5e9; background: #a34f32; }
 .workspace-bar { background: #fffbf4; border-color: var(--line); }
 .conversation-stage:not(.has-messages) {

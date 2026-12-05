@@ -26,7 +26,7 @@ The API has no user authentication: keep it bound to localhost and avoid exposin
 
 **Start a conversation**
 
-![Omar’s Library start screen with document selection and the message composer](screenshots/start-screen.png)
+![Omar’s Library start screen with document selection and the message composer](screenshots/omars-library-workspace.png)
 
 ## Run locally on Windows
 
