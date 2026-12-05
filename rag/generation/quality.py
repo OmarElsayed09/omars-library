@@ -44,7 +44,7 @@ def casual_reply(question: str, language: str) -> str | None:
 def quality_issue(answer: str, language: str, sources: int, question: str) -> str:
     plain = re.sub(r"```[\s\S]*?```|`[^`\n]+`", " ", answer)
     citations = re.findall(r"\[(\d+)\]", plain)
-    if any(int(ref) not in range(1, sources + 1) for ref in citations) and sources:
+    if any(int(ref) not in range(1, sources + 1) for ref in citations):
         return "Use only evidence numbers provided."
     if sources and not citations:
         return "Ground the answer in the supplied excerpts and cite at least one evidence number."

@@ -1338,3 +1338,68 @@
   .welcome-panel, .rtl .welcome-panel { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .library-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 132px), 1fr)); }
 }
+
+/* Keep a referenced passage visible after following an inline citation. */
+.source-card { grid-template-columns: 32px minmax(0, 1fr); padding: 14px; scroll-margin: 22px; }
+.source-card.is-focused, .source-card:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-soft);
+}
+.source-card .source-name { overflow-wrap: anywhere; font-size: 13px; }
+.source-card .source-excerpt[open] p { display: block; overflow: visible; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 13px; line-height: 1.65; }
+.source-card .source-actions a { display: inline-flex; min-height: 32px; align-items: center; }
+
+/* Reading workspace: ivory paper, terracotta accents, and an ink navigation rail. */
+:root {
+  --ink: #29211d;
+  --muted: #655751;
+  --faint: #766761;
+  --surface: #fffdf8;
+  --surface-soft: #f4ebe0;
+  --line: #e2d5c8;
+  --line-strong: #c9b5a4;
+  --accent: #99482e;
+  --accent-dark: #74301d;
+  --accent-soft: #f5e1d5;
+  --font-display: Georgia, "Times New Roman", serif;
+}
+.app-shell { background: #faf5ec; grid-template-columns: 252px minmax(0, 1fr); }
+.app-shell > .app-header {
+  --ink: #fff4e4;
+  --muted: #e0c9b4;
+  --faint: #cdb39f;
+  --line: #604637;
+  --line-strong: #896351;
+  --surface: #3c2a21;
+  --surface-soft: #493126;
+  --accent: #ffb491;
+  --accent-dark: #ffd4bd;
+  --accent-soft: #573728;
+  background: #30221c;
+  color: var(--ink);
+}
+.app-header button { color: var(--ink); }
+.app-shell > .app-header .header-new-chat { color: #30221c; }
+.app-header .header-controls > button, .app-header .history-item { background: var(--surface); border-color: var(--line); }
+.app-header .header-controls > button:hover, .app-header .history-item:hover { background: var(--accent-soft); }
+.app-header .brand-symbol { color: #fff5e9; background: #a34f32; }
+.workspace-bar { background: #fffbf4; border-color: var(--line); }
+.conversation-stage:not(.has-messages) {
+  background: radial-gradient(ellipse at 50% 45%, #fffdf8, transparent 68%);
+}
+.chat-welcome h1 { color: var(--ink); font-family: var(--font-display); font-weight: 600; letter-spacing: -.025em; }
+.rtl .chat-welcome h1 { font-family: "Segoe UI", Tahoma, sans-serif; letter-spacing: normal; }
+.chat-welcome p { max-width: 47ch; margin-inline: auto; }
+.library-tile, .welcome-starters, .source-card { background: var(--surface); border-color: var(--line); }
+.library-tile-icon, .source-number { color: var(--accent-dark); background: var(--accent-soft); }
+.composer-wrap { background: #faf5ec; }
+.composer, .composer-scope, .scope-options, .scope-options button { background: var(--surface); }
+.composer { border-color: var(--line-strong); box-shadow: 0 8px 24px #69432e17; }
+.composer .send-button:not(:disabled) { background: var(--accent); color: #fff; }
+.answer-markdown a { color: var(--accent-dark); text-underline-offset: 3px; }
+.source-card .source-name, .source-card .source-excerpt p { color: var(--ink); }
+@media (max-width: 760px) {
+  .app-shell { grid-template-columns: 54px minmax(0, 1fr); }
+  .app-shell > .app-header { height: 100%; }
+  .app-header .header-controls > button { min-height: 44px; }
+}

@@ -1,7 +1,7 @@
 :root {
   font-family: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
-  color: #18211f;
-  background: #f4f6f3;
+  color: #29211d;
+  background: #faf5ec;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -16,7 +16,7 @@ body {
   min-width: 320px;
   min-height: 100vh;
   margin: 0;
-  background: #f4f6f3;
+  background: #faf5ec;
 }
 
 button,
@@ -34,11 +34,11 @@ a:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-  outline: 2px solid #4f7668;
+  outline: 2px solid #99482e;
   outline-offset: 3px;
 }
 
 ::selection {
   color: #fff;
-  background: #4f7668;
+  background: #99482e;
 }

@@ -1,0 +1,74 @@
+[
+  {
+    "language": "en",
+    "question": "What are the workshop room code and the reference code?",
+    "expected_parts": [
+      "K-204",
+      "ORB-17"
+    ],
+    "matched_parts": [
+      "K-204",
+      "ORB-17"
+    ],
+    "answer": "The workshop room code is K-204 and the reference code is ORB-17. [1]",
+    "retrieved_sources": 1
+  },
+  {
+    "language": "en",
+    "question": "Give the reference code and the room code.",
+    "expected_parts": [
+      "ORB-17",
+      "K-204"
+    ],
+    "matched_parts": [
+      "ORB-17",
+      "K-204"
+    ],
+    "answer": "The reference code is ORB-17 and the room code is K-204. [1]",
+    "retrieved_sources": 1
+  },
+  {
+    "language": "ar",
+    "question": "إيه كود قاعة الورشة وإيه الرقم المرجعي؟",
+    "expected_parts": [
+      "K-204",
+      "ORB-17"
+    ],
+    "matched_parts": [
+      "K-204",
+      "ORB-17"
+    ],
+    "answer": "كود قاعة الورشة هو K-204، والكود المرجعي للورشة هو ORB-17. [1]",
+    "retrieved_sources": 1
+  },
+  {
+    "language": "ar",
+    "question": "اكتب كود المرجع وكود القاعة للورشة.",
+    "expected_parts": [
+      "ORB-17",
+      "K-204"
+    ],
+    "matched_parts": [
+      "ORB-17",
+      "K-204"
+    ],
+    "answer": "[1] كود المرجع للورشة هو ORB-17. [1] كود قاعة الورشة هي K-204.",
+    "retrieved_sources": 1
+  },
+  {
+    "language": "en",
+    "question": "Who is the workshop instructor?",
+    "expected_parts": [],
+    "matched_parts": [],
+    "answer": "The given information does not include the name or details of the workshop instructor. [1]",
+    "retrieved_sources": 1
+  },
+  {
+    "language": "ar",
+    "question": "إيه اسم مدرب الورشة؟",
+    "expected_parts": [],
+    "matched_parts": [],
+    "answer": "[1] اسم مدرب الورشة غير مذكور في المقاطع المتوفرة.",
+    "retrieved_sources": 1
+  }
+]

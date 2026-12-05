@@ -1260,6 +1260,10 @@ function MessageBubble({
                         if (!href?.startsWith('#source-')) return
                         event.preventDefault()
                         const card = document.getElementById(href.slice(1))
+                        card?.parentElement?.querySelectorAll('.source-card.is-focused').forEach(previous => {
+                          previous.classList.remove('is-focused')
+                        })
+                        card?.classList.add('is-focused')
                         const excerpt = card?.querySelector('details')
                         if (excerpt) excerpt.open = true
                         excerpt?.querySelector('summary')?.focus({ preventScroll: true })
@@ -1314,7 +1318,7 @@ function MessageBubble({
                         </div>
                         <details className="source-excerpt">
                           <summary>{labels.excerpt}</summary>
-                          <p>{source.content}</p>
+                          <p dir="auto">{source.content}</p>
                         </details>
                       </div>
                     </div>

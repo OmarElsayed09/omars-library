@@ -121,3 +121,26 @@ identified Gauss-Jordan and the inverse row operation, where the variant
 returned a fallback or added an incorrect instruction. The variant was
 discarded. No new held-out score is reported.
 [Control](reports/dev-before-completeness.json) · [Variant](reports/dev-after-completeness.json)
+
+The answer quality check now rejects a numbered citation when no excerpts
+were supplied. It does not validate whether an existing excerpt supports
+a claim. The ordinary suite collected 49 tests, with 47 passing and two
+opt-in live tests skipped.
+
+### Bilingual answer parts smoke test
+
+With local qwen2.5:3b and bge-m3 installed, run
+`python evaluation/check_answer_parts.py --output evaluation/reports/answer-parts.json`.
+The synthetic workshop fixture has two explicit codes in one chunk. Both
+codes were returned in all four two-part questions, and the model explicitly
+declined to name an instructor in both missing-evidence cases.
+The fixture repeats the same facts and is a narrow smoke test.
+[Saved responses](reports/answer-parts.json)
+
+Run the same command with `--distractor` to index a second workshop note
+with conflicting codes and an instructor name. All four two-part answers
+included both target codes, and both instructor questions explicitly
+abstained. All six responses retrieved only the selected note, and none
+included an opposing code or instructor name. This checks document
+isolation on a small repeated-fact fixture.
+[Saved responses](reports/answer-parts-distractor.json)
